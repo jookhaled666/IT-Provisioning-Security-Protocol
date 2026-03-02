@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mayor - IT Security Workflow</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #f6936c; /* لون اللوجو البرتقالي */
+            --bg-color: #f4f7f6; /* خلفية فاتحة راقية */
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --text-main: #1a1a1a; /* لون نص داكن ليتناسب مع اللوجو */
+            --text-muted: #555555;
+            --card-shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body[dir="rtl"] {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* --- Liquid Blobs Background --- */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: moveBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            top: -5%; right: 10%;
+            width: 450px; height: 450px;
+            background: rgba(246, 147, 108, 0.5); /* لون اللوجو */
+        }
+
+        .blob-2 {
+            bottom: 5%; left: -5%;
+            width: 550px; height: 550px;
+            background: rgba(200, 200, 200, 0.4);
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%; left: 30%;
+            width: 350px; height: 350px;
+            background: rgba(246, 147, 108, 0.3);
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 80px) scale(1.05); }
+            100% { transform: translate(-40px, -40px) scale(0.95); }
+        }
+
+        /* --- Top Bar & Language Toggle --- */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 40px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .lang-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+            box-shadow: 0 4px 15px var(--card-shadow);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cairo', sans-serif; /* للزر فقط عشان الكلمة العربي تظهر بشكل سليم */
+        }
+
+        .lang-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+        }
+
+        /* --- Header & Branding --- */
+        header {
+            text-align: center;
+            padding: 20px 20px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-container img {
+            max-width: 280px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* --- Glass Grid Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- Premium Glass Card --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid #ffffff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: left; /* الأساسي للإنجليزي */
+            box-shadow: 0 15px 35px var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        body[dir="rtl"] .glass-card {
+            text-align: right; /* عند التحويل للعربي */
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1), 0 0 0 2px var(--primary-color);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
+        }
+
+        .icon-box {
+            width: 65px;
+            height: 65px;
+            background: #ffffff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(246, 147, 108, 0.15);
+            transition: 0.3s;
+        }
+
+        .glass-card:hover .icon-box {
+            background: var(--primary-color);
+            color: #fff;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 6rem;
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.03);
+            position: absolute;
+            top: -15px;
+            left: 20px; /* الأساسي للإنجليزي */
+            right: auto;
+            z-index: 0;
+            transition: 0.4s;
+            pointer-events: none;
+        }
+
+        body[dir="rtl"] .step-number {
+            left: auto;
+            right: 20px; /* عند التحويل للعربي */
+        }
+
+        .glass-card:hover .step-number {
+            color: rgba(246, 147, 108, 0.1);
+            transform: scale(1.05);
+        }
+
+        .glass-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #000;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Language display classes */
+        .ar { display: none; } /* مخفي في الأساس */
+        body[dir="rtl"] .en { display: none; }
+        body[dir="rtl"] .ar { display: block; }
+
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="top-bar">
+        <button class="lang-btn" onclick="toggleLanguage()">
+            <i class="fa-solid fa-globe"></i> <span id="lang-text">عربي</span>
+        </button>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://image2url.com/r2/default/images/1772482486911-51a6f46e-5099-4eed-86fe-70e2ef4d1bba.png" alt="The Mayor">
+        </div>
+        
+        <div class="en">
+            <h1>IT Provisioning & Security Protocol</h1>
+            <p>A comprehensive technical workflow ensuring corporate data protection and efficient endpoint management with the highest security standards.</p>
+        </div>
+        
+        <div class="ar">
+            <h1>البروتوكول الأمني لتجهيز الأجهزة</h1>
+            <p>نظام تقني شامل يضمن حماية بيانات الشركة وإدارة صلاحيات الموظفين بكفاءة عالية وفق أعلى معايير الأمان.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="glass-card">
+            <div class="step-number">01</div>
+            <div class="icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <div class="en">
+                <h3>Acquisition & Asset Logging</h3>
+                <p>Hardware inspection, verifying specifications, and officially recording the Serial Number (SN) and MAC Address into the asset database.</p>
+            </div>
+            <div class="ar">
+                <h3>الاستلام والجرد الدقيق</h3>
+                <p>فحص العتاد ومطابقته للمواصفات، وتسجيل الرقم التسلسلي (SN) وعنوان الشبكة (MAC Address) في قاعدة بيانات الشركة.</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="step-number">02</div>
+            <div class="icon-box"><i class="fa-solid fa-microchip"></i></div>
+            <div class="en">
+                <h3>BIOS & Hardware Hardening</h3>
+                <p>Setting a complex IT Admin password on the motherboard and disabling external USB/Network boot to prevent unauthorized OS formatting.</p>
+            </div>
+            <div class="ar">
+                <h3>تأمين الـ BIOS والجذور</h3>
+                <p>تعيين كلمة مرور إدارية معقدة على اللوحة الأم، وتعطيل الإقلاع من منافذ الـ USB أو الشبكة لمنع محاولات إعادة التهيئة.</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="step-number">03</div>
+            <div class="icon-box"><i class="fa-solid fa-user-lock"></i></div>
+            <div class="en">
+                <h3>OS Setup & Encryption</h3>
+                <p>Creating a restricted Standard User environment with a hidden Local Admin profile. Enabling BitLocker for full disk encryption.</p>
+            </div>
+            <div class="ar">
+                <h3>صلاحيات النظام والتشفير</h3>
+                <p>إنشاء بيئة عمل مقيدة للموظف مع حساب مسؤول خفي. وتشفير القرص الصلب بالكامل باستخدام (BitLocker) لمنع تسريب الداتا.</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="step-number">04</div>
+            <div class="icon-box"><i class="fa-solid fa-network-wired"></i></div>
+            <div class="en">
+                <h3>Control & Remote Management</h3>
+                <p>Deploying RMM tools and background monitoring. Restricting USB mass storage access via Group Policy (GPO) to prevent data exfiltration.</p>
+            </div>
+            <div class="ar">
+                <h3>المراقبة والإدارة عن بُعد</h3>
+                <p>نشر أدوات المراقبة وإدارة الأصول (RMM). وتقييد منافذ الفلاشات التخزينية أمنياً عبر سياسات النظام (GPO).</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="step-number">05</div>
+            <div class="icon-box"><i class="fa-solid fa-file-signature"></i></div>
+            <div class="en">
+                <h3>Documentation & Handover</h3>
+                <p>Preparing the official handover form, securing the employee's signature on data confidentiality clauses, and archiving with HR.</p>
+            </div>
+            <div class="ar">
+                <h3>التوثيق واعتماد العهدة</h3>
+                <p>تجهيز نموذج العهدة التقنية، وتوقيع الموظف على بنود السرية والمسؤولية المادية، مع أرشفة المستندات في سجلات الـ HR.</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="step-number">06</div>
+            <div class="icon-box"><i class="fa-solid fa-handshake-angle"></i></div>
+            <div class="en">
+                <h3>Final Deployment</h3>
+                <p>Delivering the fully configured device and its accessories to the employee, ensuring a 100% secure and controlled working environment.</p>
+            </div>
+            <div class="ar">
+                <h3>التسليم وبدء العمل</h3>
+                <p>تسليم الجهاز وملحقاته للموظف وهو في حالة جاهزية تامة وتحت السيطرة الكاملة لضمان بيئة عمل آمنة ومستقرة.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const langText = document.getElementById('lang-text');
+            
+            if (body.getAttribute('dir') === 'ltr') {
+                // Change to Arabic
+                body.setAttribute('dir', 'rtl');
+                langText.innerText = 'English';
+                langText.style.fontFamily = "'Poppins', sans-serif";
+            } else {
+                // Change back to English
+                body.setAttribute('dir', 'ltr');
+                langText.innerText = 'عربي';
+                langText.style.fontFamily = "'Cairo', sans-serif";
+            }
+        }
+    </script>
+</body>
+</html>
